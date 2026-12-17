@@ -1,0 +1,27 @@
+databases:
+  source:
+    server: "sql.example.internal,1433"
+    database: "EmamiOneApp"
+    schema: "dbo"
+    user: "${MSSQL_USER}"
+    password: "${MSSQL_PASSWORD}"
+    driver: "mssql"
+  target:
+    host: "clickhouse.example.internal"
+    port: 8123
+    database: "Emami_OneApp_Migration"
+    user: "${CLICKHOUSE_USER}"
+    password: "${CLICKHOUSE_PASSWORD}"
+
+pipeline:
+  initial_from: "2026-01-01T00:00:00Z"
+  state_file: "state/run_state.json"
+  parquet_dir: "parquet"
+  retry_attempts: 3
+  retry_wait_seconds: 5
+  tables:
+    - name: "T_StoreCoverage"
+      date_column: "VisitDate"
+      mode: "append"
+    - name: "Master_Store"
+      mode: "replace"
