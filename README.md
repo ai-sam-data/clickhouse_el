@@ -35,13 +35,13 @@ Edit `config/pipeline.yml` with the table and date column to extract.
 Preview SQL and output paths without connecting:
 
 ```powershell
-uv run python -m ani.clickhouse.cli --config config/pipeline.yml --dry-run
+uv run python -m clickhouse_el.cli --config config/pipeline.yml --dry-run
 ```
 
 Run configured tables:
 
 ```powershell
-uv run python -m ani.clickhouse.cli --config config/pipeline.yml
+uv run python -m clickhouse_el.cli --config config/pipeline.yml
 ```
 
 Each monthly window opens a fresh MSSQL ADBC connection, streams Arrow batches
